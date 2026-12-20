@@ -1,42 +1,31 @@
 # ULVZ Imaging
 
-**核幔边界超低速区的地震成像** · Seismic imaging of ultra-low velocity zones
+**How does an ultra-low velocity zone change a seismic wave reflected from the core–mantle boundary?**
 
-当地震 P 波在核幔边界反射并返回地表时，地震台站可以记录到这段反射波，称为 **PcP**。如果反射点上方有一层地震波传播速度显著降低的物质，台站记录到的波形会发生怎样的变化？
+A compressional wave that reflects from the core–mantle boundary and returns to the surface is called **PcP**. A thin layer of unusually low seismic velocities just above that boundary can alter the returning waveform. This project uses one-dimensional Earth models to study the imprint of such an **ultra-low velocity zone (ULVZ)** on PcP.
 
-这个项目从一维模型出发，研究超低速区（ultra-low velocity zone，**ULVZ**）对 PcP 波形的影响，为利用地震记录约束核幔边界附近的结构提供依据。
+## Research question
 
-## 如何比较两条波形
+Given a new ULVZ model, can we reconstruct the PcP waveform more accurately by predicting just the change relative to a reference Earth model? I compare three approaches using the same numerical simulation as the benchmark for each target model.
 
-1. **建立参照。** 用 [PREM 地球参考模型](https://doi.org/10.1016/0031-9201%2881%2990046-7) 计算一条合成地震记录，再用加入超低速层的模型计算另一条。
-2. **核对配对条件。** 确认两次模拟中的实际震源深度、接收位置和采样时刻一致，再截取相同的 PcP 时间窗。
-3. **提取差异。** 在每个采样时刻，用含超低速层的波形减去参考波形，得到随时间变化的波形扰动 Δu(t)。
-
-## 研究问题
-
-给定一个新的超低速层模型，哪种方法更能准确地重建 PcP 波形？
-
-| 方法 | 如何得到预测波形 |
+| Approach | How it reconstructs the PcP waveform |
 | --- | --- |
-| 差分预测 | 预测扰动 Δu(t)，再加回 PREM 参考波形 |
-| 直接预测 | 从模型参数直接预测完整波形 |
-| 插值 | 利用参数相近的已有模型及其合成波形进行估计 |
+| Predict the perturbation | Predict the waveform difference and add it to the reference trace. |
+| Predict the full waveform | Predict the entire trace directly from the target model parameters. |
+| Interpolate | Estimate the trace from simulations with similar model parameters. |
 
-比较时，三种方法都以同一目标模型的数值正演波形为参照。
+## How I measure the perturbation
 
-> 本仓库目前仅提供项目介绍，尚未发布代码、波形数据或实验结果。
+1. **Simulate a pair of seismograms.** Use the [Preliminary Reference Earth Model (PREM)](https://doi.org/10.1016/0031-9201%2881%2990046-7) for the reference simulation and add an ultra-low velocity layer for the second simulation.
+2. **Check the pairing.** Verify that the simulations use the same actual source depth, receiver location and sample times. Then extract the same PcP time window from both traces.
+3. **Subtract the reference trace.** At each time sample, compute the difference between the ULVZ trace and the PREM trace.
 
-<details>
-<summary>English · Project overview</summary>
+```text
+Δu(t) = u_ULVZ(t) − u_PREM(t)
+```
 
-### How does an ultra-low velocity zone affect PcP?
+The first approach predicts this difference, Δu(t). Adding the prediction back to the PREM trace gives a full waveform that can be compared directly with the other two estimates.
 
-PcP is a compressional wave that reflects off the core–mantle boundary. This project investigates how a thin, low-velocity layer above that boundary changes the reflected waveform.
+## Project status
 
-I pair synthetic seismograms from a one-dimensional ULVZ model and the Preliminary Reference Earth Model (PREM). After checking source depth, receiver location and sample times, I subtract the PREM trace from the ULVZ trace within the same PcP window.
-
-The central question is whether predicting this difference and adding it back to the reference trace recovers the waveform more accurately than predicting the full trace directly or interpolating between nearby models. The comparison uses the same numerical simulation as the reference for all three approaches.
-
-This repository currently contains the project overview only.
-
-</details>
+This repository currently contains the research overview only. Source code, synthetic waveforms and experimental results have not yet been released.
